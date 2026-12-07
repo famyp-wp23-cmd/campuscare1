@@ -142,10 +142,6 @@ class _StudentReportsState extends State<StudentReports> {
                 final documents =
                     snapshot.data?.docs ?? [];
 
-                // Convert Firestore documents
-                final userReports = documents
-                    .map(_fromFirestore)
-                    .toList();
 
                 // Sort by creation time, newest first
                 final sortedDocuments =
