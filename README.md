@@ -4,7 +4,7 @@ Flutter Android application based on the supplied CampusCare Figma design.
 
 ## Open and run
 
-1. Open the `campuscare` folder in Android Studio.
+1. Open the `campuscare1` folder in Android Studio.
 2. Let Android Studio finish loading the Flutter and Gradle project.
 3. Select an Android emulator or connected Android device.
 4. Run the `lib/main.dart` configuration, or use a terminal in this folder:
