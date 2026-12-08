@@ -627,35 +627,6 @@ class _LoginPageState extends State<LoginPage> {
                       }
                     },
                   ),
-
-                const SizedBox(height: 18),
-
-                Center(
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    children: [
-                      const Text(
-                        'New to campus? ',
-                        style: TextStyle(color: muted),
-                      ),
-                      GestureDetector(
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const RegistrationPage(),
-                          ),
-                        ),
-                        child: Text(
-                          'Register',
-                          style: TextStyle(
-                            color: color,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
               const SizedBox(height: 26),
               Container(
