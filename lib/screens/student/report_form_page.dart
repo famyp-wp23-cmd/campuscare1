@@ -50,8 +50,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
     super.dispose();
   }
 
-  // --- DYNAMIC PLACEHOLDERS & HINTS ---
-
   String get _locationHint => switch (CampusLocations.getCategoryForBuilding(building)) {
     'West Campus' => 'e.g., PA101, Male Washroom, 2nd Floor Corridor',
     'East Campus' => 'e.g., SA204, Student Lounge, Level 1 Lobby',
@@ -104,8 +102,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
       'Urgent Fix 🚨'
     ],
   };
-
-  // --- ACTIONS & HELPER METHODS ---
 
   void _insertLocationTag(String tag) {
     final current = _location.text.trim();
@@ -227,7 +223,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
                     ),
                     const SizedBox(height: 10),
 
-                    // Search Bar
                     TextField(
                       onChanged: (v) => setSheetState(() => searchQuery = v),
                       decoration: const InputDecoration(
@@ -238,7 +233,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
                     const SizedBox(height: 12),
 
-                    // Category Tabs
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -269,7 +263,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
                     const SizedBox(height: 12),
 
-                    // Filtered Building List
                     Expanded(
                       child: filteredList.isEmpty
                           ? const Center(
@@ -793,7 +786,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
           ),
           const SizedBox(height: 18),
 
-          // 1. Issue Category
           const FieldLabel('Issue Category *'),
           const SizedBox(height: 7),
           DropdownButtonFormField<String>(
@@ -815,7 +807,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
             },
           ),
 
-          // 2. Custom Other Option Field (Placed AFTER Category & BEFORE Building)
           if (category == 'Other') ...[
             const SizedBox(height: 16),
             const FieldLabel('Other Category Specification *'),
@@ -831,7 +822,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
           const SizedBox(height: 16),
 
-          // 3. Searchable Categorized Building Selection Sheet
           const FieldLabel('Building / Location *'),
           const SizedBox(height: 7),
 
@@ -883,11 +873,9 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
           const SizedBox(height: 16),
 
-          // 4. Specify Location with Quick Tags & Dynamic Placeholder
           const FieldLabel('Specify Location *'),
           const SizedBox(height: 7),
 
-          // Quick Location Tags
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -925,7 +913,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
             ),
           ),
 
-          // Silent Duplicate Prevention Banner
           if (_isDuplicateWarningVisible) ...[
             const SizedBox(height: 12),
             Container(
@@ -967,7 +954,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
           const SizedBox(height: 16),
 
-          // 5. Issue Description with Dynamic Placeholder & Quick Fault Chips
           const FieldLabel('Issue Description *'),
           const SizedBox(height: 7),
 
@@ -982,7 +968,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
           const SizedBox(height: 8),
 
-          // Quick Fault Chips for Description
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -1006,7 +991,6 @@ class _ReportFormPageState extends State<ReportFormPage> {
 
           const SizedBox(height: 16),
 
-          // 6. Upload Photo
           const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

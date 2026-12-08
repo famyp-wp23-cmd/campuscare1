@@ -101,7 +101,6 @@ class StudentDashboard extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // CampusCare AI Assistant Card
           InkWell(
             onTap: () {
               Navigator.push(

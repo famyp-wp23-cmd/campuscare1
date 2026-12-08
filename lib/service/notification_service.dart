@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class NotificationService {
@@ -8,7 +7,6 @@ class NotificationService {
   static final CollectionReference<Map<String, dynamic>>
   _notifications = _firestore.collection('notifications');
 
-  // Create a notification
   static Future<void> createNotification({
     required String recipientRole,
     required String recipientEmail,
@@ -31,7 +29,6 @@ class NotificationService {
     });
   }
 
-  // Get notifications for the current account
   static Stream<QuerySnapshot<Map<String, dynamic>>>
   getNotifications({
     required String recipientRole,
@@ -46,7 +43,6 @@ class NotificationService {
         .snapshots();
   }
 
-  // Mark notification as read
   static Future<void> markAsRead(String notificationId) async {
     await _notifications.doc(notificationId).update({
       'isRead': true,

@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,7 +23,6 @@ class _StudentReportsState extends State<StudentReports> {
   String filter = 'All';
   String search = '';
 
-  // Convert Firestore document into CampusReport
   CampusReport _fromFirestore(
       DocumentSnapshot<Map<String, dynamic>> doc,
       ) {
@@ -107,7 +105,6 @@ class _StudentReportsState extends State<StudentReports> {
 
           const SizedBox(height: 14),
 
-          // Check Firebase login
           if (user == null)
             const EmptyState(
               text: 'Please log in to view your reports.',
@@ -142,8 +139,6 @@ class _StudentReportsState extends State<StudentReports> {
                 final documents =
                     snapshot.data?.docs ?? [];
 
-
-                // Sort by creation time, newest first
                 final sortedDocuments =
                 List<QueryDocumentSnapshot<Map<String, dynamic>>>.from(
                   documents,

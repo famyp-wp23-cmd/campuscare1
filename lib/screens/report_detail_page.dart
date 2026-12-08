@@ -1,4 +1,3 @@
-
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -251,7 +250,6 @@ class ReportDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // Report Information
             Panel(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +306,6 @@ class ReportDetailPage extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            // Issue Description
             Panel(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,7 +330,6 @@ class ReportDetailPage extends StatelessWidget {
               ),
             ),
 
-            // Attached Photo
             if (report.imageBytes != null) ...[
               const SizedBox(height: 12),
               Panel(
@@ -381,7 +377,6 @@ class ReportDetailPage extends StatelessWidget {
               ),
             ],
 
-            // Student-only sections
             if (student) ...[
               const SizedBox(height: 12),
               _buildStatusTimeline(),
@@ -389,7 +384,6 @@ class ReportDetailPage extends StatelessWidget {
               _buildAdminRemarks(),
             ],
 
-            // Admin and Staff actions
             if (admin || staff) ...[
               const SizedBox(height: 14),
               if (admin)
@@ -421,7 +415,6 @@ class ReportDetailPage extends StatelessWidget {
                 ),
             ],
 
-            // Student back button
             if (student) ...[
               const SizedBox(height: 16),
               WideButton(
@@ -435,7 +428,6 @@ class ReportDetailPage extends StatelessWidget {
       ),
     );
   }
-
 
   Future<void> _assign(
       BuildContext context,
@@ -470,7 +462,6 @@ class ReportDetailPage extends StatelessWidget {
     report.assignee = result;
     report.status = 'Assigned';
 
-    // 1. Save assignment to Firestore
     try {
       await ReportService.updateReport(report);
     } catch (e) {
@@ -488,7 +479,6 @@ class ReportDetailPage extends StatelessWidget {
       return;
     }
 
-    // 2. Notify the Student
     try {
       if (report.reporterEmail.trim().isNotEmpty) {
         await NotificationService.createNotification(
@@ -505,8 +495,6 @@ class ReportDetailPage extends StatelessWidget {
       debugPrint('STUDENT NOTIFICATION FAILED: $e');
     }
 
-    // 3. Notify the assigned Staff
-    // Noah's Firebase account email
     final staffEmails = {
       'Noah Williams': 'noah.williams@campuscare.com',
     };
@@ -549,8 +537,6 @@ class ReportDetailPage extends StatelessWidget {
     }
   }
 
-
-
   Future<void> _setStatus(
       BuildContext context,
       CampusReport report,
@@ -583,10 +569,8 @@ class ReportDetailPage extends StatelessWidget {
 
     final oldStatus = report.status;
 
-    // Update local report status
     report.status = result;
 
-    // 1. Save status to Firestore
     try {
       await ReportService.updateReport(report);
     } catch (e) {
@@ -603,7 +587,6 @@ class ReportDetailPage extends StatelessWidget {
       return;
     }
 
-    // 2. Notify the Student
     if (report.reporterEmail.trim().isEmpty) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -616,7 +599,6 @@ class ReportDetailPage extends StatelessWidget {
       }
       return;
     }
-
 
     try {
       await NotificationService.createNotification(
@@ -653,9 +635,7 @@ class ReportDetailPage extends StatelessWidget {
         );
       }
     }
-
   }
-
 
   Future<void> _complete(
       BuildContext context,

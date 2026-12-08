@@ -34,7 +34,6 @@ class _AIChatPageState extends State<AIChatPage> {
 
     _messageController.clear();
 
-    // Add user message and an empty AI message.
     setState(() {
       _messages.add(
         ChatMessage(

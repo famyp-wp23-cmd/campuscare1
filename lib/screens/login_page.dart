@@ -65,7 +65,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // Google Sign-In with domain validation & redirect to set password
   Future<void> _handleWebGoogleSignIn(
       GoogleSignInAccount googleUser,
       ) async {
@@ -78,7 +77,6 @@ class _LoginPageState extends State<LoginPage> {
     try {
       final email = googleUser.email;
 
-      // Only allow TAR UMT student accounts
       if (!email.toLowerCase().endsWith('@student.tarc.edu.my')) {
         await GoogleSignIn.instance.signOut();
 
@@ -94,7 +92,6 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
-      // Get Google ID token
       final googleAuth = googleUser.authentication;
       final idToken = googleAuth.idToken;
 
@@ -102,7 +99,6 @@ class _LoginPageState extends State<LoginPage> {
         throw Exception('Google ID token is unavailable.');
       }
 
-      // Sign in with Firebase
       final credential = GoogleAuthProvider.credential(
         idToken: idToken,
       );
@@ -162,7 +158,6 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      // Open Google Account selection
       final googleUser = await GoogleSignIn.instance.authenticate();
 
       final email = googleUser.email;
@@ -183,7 +178,6 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
-      // Get Google authentication token
       final googleAuth = googleUser.authentication;
       final idToken = googleAuth.idToken;
 
@@ -191,12 +185,10 @@ class _LoginPageState extends State<LoginPage> {
         throw Exception('Google ID Token is missing.');
       }
 
-      // Create Firebase credential
       final credential = GoogleAuthProvider.credential(
         idToken: idToken,
       );
 
-      // Authenticate with Firebase
       final userCredential =
       await FirebaseAuth.instance.signInWithCredential(credential);
 
@@ -208,16 +200,13 @@ class _LoginPageState extends State<LoginPage> {
         throw Exception('Firebase user could not be created.');
       }
 
-      // Check whether CampusCare password has been linked
       final hasPasswordProvider = user.providerData.any(
             (provider) => provider.providerId == 'password',
       );
 
       if (hasPasswordProvider) {
-        // Existing user: go directly to Dashboard
         _enter(context);
       } else {
-        // New Google user: go to Registration Page
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -259,7 +248,6 @@ class _LoginPageState extends State<LoginPage> {
     final email = _email.text.trim();
     final password = _password.text;
 
-    // Validate empty fields
     if (email.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -269,7 +257,6 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    // Only allow student email
     if (!email.toLowerCase().endsWith('@student.tarc.edu.my')) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -287,7 +274,6 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      // Sign in with Firebase Email and Password
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
@@ -295,7 +281,6 @@ class _LoginPageState extends State<LoginPage> {
 
       if (!mounted) return;
 
-      // Successful login
       _enter(context);
 
     } on FirebaseAuthException catch (e) {
@@ -362,7 +347,6 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    // Preset accounts for Admin and Staff
     final Map<String, String> accounts =
     widget.portal == Portal.administrator
         ? {
@@ -375,7 +359,6 @@ class _LoginPageState extends State<LoginPage> {
     }
         : {};
 
-    // Validate the original Demo Login credentials
     if (accounts[email] != password) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -391,10 +374,8 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      // Clear previous Student / Admin / Staff Firebase session
       await FirebaseAuth.instance.signOut();
 
-      // Sign in Admin or Staff using Firebase Authentication
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
@@ -402,7 +383,6 @@ class _LoginPageState extends State<LoginPage> {
 
       if (!mounted) return;
 
-      // Enter the correct portal
       _enter(context);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
@@ -689,7 +669,6 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  // Existing normal login navigation
   void _enter(BuildContext context) => Navigator.pushAndRemoveUntil(
     context,
     MaterialPageRoute(

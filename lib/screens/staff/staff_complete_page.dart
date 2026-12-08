@@ -29,10 +29,8 @@ class _StaffCompletePageState extends State<StaffCompletePage> {
 
     final oldStatus = widget.report.status;
 
-    // Update report status locally
     widget.report.status = status;
 
-    // 1. Save status to Firestore
     try {
       await ReportService.updateReport(widget.report);
     } catch (e) {
@@ -53,7 +51,6 @@ class _StaffCompletePageState extends State<StaffCompletePage> {
       return;
     }
 
-    // 2. Notify the Student
     String? notificationError;
 
     if (widget.report.reporterEmail.trim().isEmpty) {

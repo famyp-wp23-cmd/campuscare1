@@ -111,7 +111,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
       final currentUser = FirebaseAuth.instance.currentUser;
 
       if (currentUser != null) {
-        // Google user: link CampusCare password.
         if (currentUser.email?.toLowerCase() != email.toLowerCase()) {
           throw FirebaseAuthException(
             code: 'email-mismatch',
@@ -132,7 +131,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
         }
         await currentUser.updateDisplayName(name);
       } else {
-        // New student: create Firebase Email/Password account.
         final credential =
             await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: email,

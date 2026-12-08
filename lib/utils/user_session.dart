@@ -42,4 +42,21 @@ class UserSession {
       Portal.staff => 'noah.williams@campuscare.com',
     };
   }
-}
+  static const Map<Portal, Map<String, String>> demoAccounts = {
+    Portal.student: {
+      'name': 'Alex Morgan',
+      'email': 'alex.morgan@student.tarc.edu.my',
+      'password': 'alex123',
+    },
+    Portal.administrator: {
+      'name': 'Admin Alex',
+        'email': 'admin@campuscare.com',
+      'password': 'Admin@123',
+    },
+    Portal.staff: {
+      'name': 'Noah Williams',
+      'email': 'noah.williams@campuscare.com',
+      'password': 'Staff@456',
+    },
+  };}
+

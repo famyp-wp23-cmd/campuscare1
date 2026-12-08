@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/campus_report.dart';
@@ -10,7 +9,6 @@ class ReportService {
   static final CollectionReference<Map<String, dynamic>>
   _reports = _firestore.collection('reports');
 
-  // Save report to Firestore
   static Future<void> createReport(CampusReport report) async {
     await _reports.doc(report.id).set({
       'reportId': report.id,
@@ -30,7 +28,6 @@ class ReportService {
     });
   }
 
-  // Update report
   static Future<void> updateReport(CampusReport report) async {
     await _reports.doc(report.id).update({
       'status': report.status,
